@@ -1,0 +1,139 @@
+<!-- template base com estrutura comum a todas as paginas -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- titulo da pagina - pode ser sobrescrito pelos templates filhos -->
+    <title>{% block titulo %}Projeto Tarefas{% endblock %}</title>
+    
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+    
+    <!-- tailwind css via cdn -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- css personalizado -->
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    
+    <!-- bloco para css adicional especifico de cada pagina -->
+    {% block css_extra %}{% endblock %}
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    
+    <!-- navbar fixa no topo -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- logo/nome do sistema -->
+                <a href="/" class="text-xl font-bold">
+                    Projeto Tarefas
+                </a>
+                
+                <!-- menu de navegacao desktop -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <!-- link a com dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center px-3 py-2 hover:bg-blue-700 rounded">
+                            Link A
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <!-- submenu -->
+                        <div class="absolute left-0 mt-0 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-blue-100">Link A.1</a>
+                            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-blue-100">Link A.2</a>
+                            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-blue-100">Link A.3</a>
+                        </div>
+                    </div>
+                    
+                    <!-- link b com dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center px-3 py-2 hover:bg-blue-700 rounded">
+                            Link B
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <!-- submenu -->
+                        <div class="absolute left-0 mt-0 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-blue-100">Link B.1</a>
+                            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-blue-100">Link B.2</a>
+                        </div>
+                    </div>
+                    
+                    <!-- link simples -->
+                    <a href="#" class="px-3 py-2 hover:bg-blue-700 rounded">Link C</a>
+                    
+                    <!-- link para admin -->
+                    <a href="/admin/" class="px-3 py-2 hover:bg-blue-700 rounded">Admin</a>
+                </div>
+                
+                <!-- botao menu mobile -->
+                <button id="btn-menu-mobile" class="md:hidden p-2 rounded hover:bg-blue-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- menu mobile (inicialmente oculto) -->
+            <div id="menu-mobile" class="hidden md:hidden pb-4">
+                <a href="#" class="block px-3 py-2 hover:bg-blue-700 rounded">Link A</a>
+                <a href="#" class="block px-3 py-2 hover:bg-blue-700 rounded ml-4 text-blue-200">Link A.1</a>
+                <a href="#" class="block px-3 py-2 hover:bg-blue-700 rounded ml-4 text-blue-200">Link A.2</a>
+                <a href="#" class="block px-3 py-2 hover:bg-blue-700 rounded ml-4 text-blue-200">Link A.3</a>
+                <a href="#" class="block px-3 py-2 hover:bg-blue-700 rounded">Link B</a>
+                <a href="#" class="block px-3 py-2 hover:bg-blue-700 rounded ml-4 text-blue-200">Link B.1</a>
+                <a href="#" class="block px-3 py-2 hover:bg-blue-700 rounded ml-4 text-blue-200">Link B.2</a>
+                <a href="#" class="block px-3 py-2 hover:bg-blue-700 rounded">Link C</a>
+                <a href="/admin/" class="block px-3 py-2 hover:bg-blue-700 rounded">Admin</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- conteudo principal - bloco que sera preenchido pelos templates filhos -->
+    <main class="flex-grow">
+        {% block conteudo %}{% endblock %}
+    </main>
+    
+    <!-- rodape fixo no final -->
+    <footer class="bg-gray-800 text-white py-6 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-lg font-semibold">Projeto Tarefas</p>
+                    <p class="text-gray-400 text-sm">Sistema de gerenciamento de tarefas</p>
+                </div>
+                <div class="flex flex-col items-center md:items-end">
+                    <a href="https://github.com/seu-usuario/projeto_tarefas" 
+                        target="_blank" 
+                        class="text-gray-400 hover:text-white transition-colors">
+                        GitHub do Projeto
+                    </a>
+                    <p class="text-gray-500 text-sm mt-2">
+                        © 2025 - Desenvolvido para fins didáticos
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- javascript personalizado -->
+    <script src="{% static 'js/script.js' %}"></script>
+    
+    <!-- script para menu mobile -->
+    <script>
+        document.getElementById('btn-menu-mobile').addEventListener('click', function() {
+            var menu = document.getElementById('menu-mobile');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+    
+    <!-- bloco para javascript adicional especifico de cada pagina -->
+    {% block js_extra %}{% endblock %}
+</body>
+</html>

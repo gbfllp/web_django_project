@@ -1,1 +1,28 @@
+# ambiente virtual
+venv/
+
+# variaveis de ambiente
 .env
+
+# arquivos python compilados
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# banco de dados local
+*.sqlite3
+db.sqlite3
+
+# arquivos estaticos coletados (producao)
+staticfiles/
+
+# arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# ide
+.vscode/
+.idea/
+*.swp
+*.swo

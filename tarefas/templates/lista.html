@@ -1,0 +1,122 @@
+<!-- herda a estrutura do template base -->
+{% extends 'base.html' %}
+
+<!-- carrega o sistema de arquivos estaticos -->
+{% load static %}
+
+<!-- define o titulo da pagina -->
+{% block titulo %}Lista de Tarefas{% endblock %}
+
+<!-- conteudo especifico desta pagina -->
+{% block conteudo %}
+<div class="container mx-auto px-4 py-8">
+    <!-- 
+        flex: ativa o flexbox
+        items-center: alinha itens verticalmente ao centro
+        justify-center: centraliza horizontalmente
+        gap-3: espacamento de 0.75rem entre os itens
+        mb-8: margem inferior de 2rem (32px)
+    -->
+    <div class="flex items-center justify-center gap-3 mb-8">
+        <!-- 
+            heroicon list-bullet (outline)
+            copiado de https://heroicons.com/
+            w-10 h-10: largura e altura de 2.5rem (40px)
+            text-blue-500: cor azul
+        -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-blue-500">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+        </svg>
+        <!-- 
+            text-3xl: tamanho de fonte 1.875rem (30px)
+            font-bold: peso da fonte negrito (700)
+            text-gray-800: cor do texto cinza escuro
+        -->
+        <h1 class="text-3xl font-bold text-gray-800">
+            Lista de Tarefas
+        </h1>
+    </div>
+    
+    <!-- 
+        grid: ativa o sistema de grid css
+        grid-cols-1: 1 coluna em telas pequenas (celular)
+        md:grid-cols-2: 2 colunas em telas medias (tablet, 768px+)
+        lg:grid-cols-3: 3 colunas em telas grandes (desktop, 1024px+)
+        gap-4: espacamento de 1rem (16px) entre os itens do grid
+    -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for tarefa in tarefas %}
+        <!-- 
+            bg-white: cor de fundo branca
+            rounded-lg: bordas arredondadas grandes (8px)
+            shadow-md: sombra media
+            p-6: padding de 1.5rem (24px) em todos os lados
+            hover:shadow-lg: sombra grande ao passar o mouse
+            transition-shadow: animacao suave na mudanca de sombra
+            card-animado: classe personalizada definida em estilo.css
+        -->
+        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow card-animado">
+            <!-- 
+                flex: ativa o flexbox
+                items-start: alinha itens no inicio do eixo vertical
+            -->
+            <div class="flex items-start">
+                <!-- 
+                    bg-blue-500: cor de fundo azul
+                    text-white: cor do texto branca
+                    text-sm: tamanho de fonte pequeno (14px)
+                    font-bold: peso da fonte negrito
+                    px-3: padding horizontal de 0.75rem (12px)
+                    py-1: padding vertical de 0.25rem (4px)
+                    rounded-full: bordas totalmente arredondadas (circulo/pilula)
+                    mr-3: margem direita de 0.75rem (12px)
+                -->
+                <span class="bg-blue-500 text-white text-sm font-bold px-3 py-1 rounded-full mr-3">
+                    {{ tarefa.id }}
+                </span>
+                <!-- 
+                    text-gray-700: cor do texto cinza medio
+                    flex-1: ocupa todo o espaco restante disponivel
+                -->
+                <p class="text-gray-700 flex-1">
+                    {{ tarefa.descricao }}
+                </p>
+                <p class="text-gray-700 flex-1">
+                    {{ tarefa.email }}
+                </p>
+                <p class="text-gray-700 flex-1">
+                    {{ tarefa.data }}
+                </p>
+            </div>
+        </div>
+        {% empty %}
+        <!-- 
+            col-span-full: ocupa todas as colunas do grid
+            text-center: texto centralizado
+            text-gray-500: cor do texto cinza medio
+        -->
+        <div class="col-span-full text-center text-gray-500">
+            Nenhuma tarefa encontrada.
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- 
+        imagem decorativa 
+        mt-12: margem superior de 3rem (48px)
+        text-center: centraliza o conteudo
+    -->
+    <div class="mt-12 text-center">
+        <!-- 
+            a tag img carrega a imagem da pasta static/img
+            ilustracao-rodape: classe personalizada definida em estilo.css
+        -->
+        <img src="{% static 'img/ilustracao.svg' %}" 
+            alt="Ilustracao de tarefas" 
+            class="ilustracao-rodape">
+        <p class="text-gray-400 text-sm mt-2">
+            Organize suas tarefas e aumente sua produtividade
+        </p>
+    </div>
+</div>
+{% endblock %}
